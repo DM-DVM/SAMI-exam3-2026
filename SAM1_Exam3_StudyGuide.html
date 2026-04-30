@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAM I — Exam 3 Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0d0f;
+    --surface: #111518;
+    --card: #181d21;
+    --border: #242b31;
+    --gold: #c8a84b;
+    --gold-dim: #7a6228;
+    --green: #4caf7d;
+    --red: #e05a5a;
+    --blue: #5b9bd5;
+    --orange: #e0894a;
+    --purple: #9b7ec8;
+    --teal: #4ab8b0;
+    --text: #e4dfd4;
+    --text-muted: #8a8070;
+    --text-dim: #4e4a40;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; line-height:1.6; }
+
+  nav { position:sticky; top:0; z-index:100; background:rgba(10,13,15,0.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:0 2rem; }
+  .nav-inner { max-width:1200px; margin:0 auto; display:flex; gap:0.2rem; overflow-x:auto; padding:0.65rem 0; scrollbar-width:none; }
+  .nav-inner::-webkit-scrollbar { display:none; }
+  .nav-btn { flex-shrink:0; padding:0.35rem 0.9rem; border-radius:4px; border:1px solid transparent; background:none; color:var(--text-muted); font-family:'DM Mono',monospace; font-size:0.72rem; cursor:pointer; transition:all 0.2s; letter-spacing:0.05em; white-space:nowrap; }
+  .nav-btn:hover { color:var(--text); border-color:var(--border); }
+  .nav-btn.active { background:var(--gold); color:#0a0d0f; border-color:var(--gold); font-weight:600; }
+
+  main { max-width:1200px; margin:0 auto; padding:2rem; }
+  .section { display:none; animation:fadeIn 0.3s ease; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+  .hero { margin-bottom:2.5rem; }
+  .hero h1 { font-family:'DM Serif Display',serif; font-size:clamp(2rem,5vw,3.2rem); color:var(--gold); line-height:1.1; }
+  .hero p { color:var(--text-muted); margin-top:0.5rem; font-size:0.95rem; }
+
+  .badge { display:inline-block; padding:0.18rem 0.6rem; border-radius:3px; font-size:0.68rem; font-family:'DM Mono',monospace; letter-spacing:0.1em; font-weight:500; }
+  .badge-gold { background:rgba(200,168,75,0.15); color:var(--gold); border:1px solid var(--gold-dim); }
+  .badge-green { background:rgba(76,175,125,0.12); color:var(--green); border:1px solid rgba(76,175,125,0.3); }
+  .badge-blue { background:rgba(91,155,213,0.12); color:var(--blue); border:1px solid rgba(91,155,213,0.3); }
+  .badge-red { background:rgba(224,90,90,0.12); color:var(--red); border:1px solid rgba(224,90,90,0.3); }
+  .badge-orange { background:rgba(224,137,74,0.12); color:var(--orange); border:1px solid rgba(224,137,74,0.3); }
+  .badge-purple { background:rgba(155,126,200,0.12); color:var(--purple); border:1px solid rgba(155,126,200,0.3); }
+  .badge-teal { background:rgba(74,184,176,0.12); color:var(--teal); border:1px solid rgba(74,184,176,0.3); }
+
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.25rem; margin-bottom:1.5rem; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.25rem; margin-bottom:1.5rem; }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.25rem; }
+  .card h3 { font-family:'DM Serif Display',serif; font-size:1.1rem; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+  .card ul { list-style:none; }
+  .card ul li { padding:0.3rem 0; border-bottom:1px solid var(--border); font-size:0.875rem; color:var(--text); display:flex; align-items:flex-start; gap:0.5rem; line-height:1.5; }
+  .card ul li:last-child { border-bottom:none; }
+  .card ul li::before { content:'→'; color:var(--text-dim); flex-shrink:0; margin-top:0.05rem; }
+  .card p { font-size:0.875rem; color:var(--text-muted); line-height:1.6; }
+
+  .sec-title { font-family:'DM Serif Display',serif; font-size:1.7rem; color:var(--gold); margin-bottom:0.4rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+  .sec-sub { color:var(--text-muted); font-size:0.87rem; margin-bottom:1.5rem; }
+  .divider { height:1px; background:var(--border); margin:1.5rem 0; }
+  .sub-title { font-size:1rem; font-weight:600; color:var(--text); margin:1.25rem 0 0.75rem; display:flex; align-items:center; gap:0.5rem; }
+
+  .table-wrap { overflow-x:auto; margin-bottom:1.5rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+  thead tr { background:rgba(200,168,75,0.08); }
+  th { padding:0.6rem 0.85rem; text-align:left; font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--gold); font-weight:500; border-bottom:1px solid var(--border); white-space:nowrap; }
+  td { padding:0.55rem 0.85rem; border-bottom:1px solid rgba(36,43,49,0.7); vertical-align:top; line-height:1.5; }
+  tr:hover td { background:rgba(255,255,255,0.015); }
+  .hl { font-weight:600; }
+  .hl-gold { color:var(--gold); }
+  .hl-green { color:var(--green); }
+  .hl-blue { color:var(--blue); }
+  .hl-red { color:var(--red); }
+  .hl-orange { color:var(--orange); }
+  .hl-purple { color:var(--purple); }
+  .hl-teal { color:var(--teal); }
+
+  .alert { padding:0.75rem 1rem; border-radius:6px; margin-bottom:1rem; font-size:0.87rem; display:flex; gap:0.5rem; align-items:flex-start; line-height:1.55; }
+  .alert-gold { background:rgba(200,168,75,0.08); border:1px solid var(--gold-dim); color:var(--gold); }
+  .alert-green { background:rgba(76,175,125,0.08); border:1px solid rgba(76,175,125,0.3); color:var(--green); }
+  .alert-red { background:rgba(224,90,90,0.08); border:1px solid rgba(224,90,90,0.3); color:var(--red); }
+  .alert-blue { background:rgba(91,155,213,0.08); border:1px solid rgba(91,155,213,0.3); color:var(--blue); }
+
+  .callout { background:var(--card); border-left:3px solid var(--gold); border-radius:0 8px 8px 0; padding:0.8rem 1rem; margin-bottom:1rem; font-size:0.87rem; line-height:1.6; }
+  .callout strong { color:var(--gold); }
+  .callout-red { border-left-color:var(--red); }
+  .callout-blue { border-left-color:var(--blue); }
+  .callout-green { border-left-color:var(--green); }
+  .callout-purple { border-left-color:var(--purple); }
+  .callout-teal { border-left-color:var(--teal); }
+
+  /* PATTERN BOXES */
+  .pattern-row { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .pattern-box { flex:1; min-width:190px; background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem; }
+  .pattern-box h4 { font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.1em; margin-bottom:0.7rem; }
+  .pattern-box .row { font-size:0.88rem; margin:0.25rem 0; display:flex; align-items:center; gap:0.4rem; }
+  .up { color:var(--red); font-weight:600; }
+  .wri { color:var(--text-muted); }
+  .down { color:var(--green); font-weight:600; }
+
+  /* STAGING VISUAL */
+  .stage-row { display:flex; gap:0; margin-bottom:1.5rem; flex-wrap:wrap; }
+  .stage-box { flex:1; min-width:140px; padding:1rem; border:1px solid var(--border); background:var(--card); text-align:center; position:relative; }
+  .stage-box:first-child { border-radius:8px 0 0 8px; }
+  .stage-box:last-child { border-radius:0 8px 8px 0; }
+  .stage-box.active-stage { background:#1e2a1e; border-color:var(--green); }
+  .stage-box.warn-stage { background:#251e14; border-color:var(--orange); }
+  .stage-box.danger-stage { background:#251414; border-color:var(--red); }
+  .stage-label { font-family:'DM Mono',monospace; font-size:1.5rem; font-weight:500; margin-bottom:0.25rem; }
+  .stage-name { font-size:0.72rem; color:var(--text-muted); font-family:'DM Mono',monospace; letter-spacing:0.06em; margin-bottom:0.5rem; }
+  .stage-desc { font-size:0.8rem; color:var(--text-muted); line-height:1.4; }
+
+  /* FLASHCARDS */
+  .fc-filter { display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .fc-pill { padding:0.3rem 0.9rem; border-radius:20px; border:1px solid var(--border); background:none; color:var(--text-muted); font-family:'DM Mono',monospace; font-size:0.7rem; cursor:pointer; letter-spacing:0.05em; transition:all 0.2s; }
+  .fc-pill:hover { color:var(--text); border-color:var(--gold-dim); }
+  .fc-pill.active { background:rgba(200,168,75,0.15); color:var(--gold); border-color:var(--gold-dim); }
+
+  .fc-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+  .flashcard { background:var(--card); border:1px solid var(--border); border-radius:8px; cursor:pointer; min-height:140px; perspective:1000px; transition:border-color 0.2s; }
+  .flashcard:hover { border-color:var(--gold-dim); }
+  .flashcard-inner { position:relative; width:100%; height:100%; transition:transform 0.45s; transform-style:preserve-3d; min-height:140px; }
+  .flashcard.flipped .flashcard-inner { transform:rotateY(180deg); }
+  .flashcard-front, .flashcard-back { position:absolute; width:100%; height:100%; backface-visibility:hidden; padding:1.1rem; border-radius:8px; display:flex; flex-direction:column; justify-content:center; min-height:140px; }
+  .flashcard-back { background:var(--surface); transform:rotateY(180deg); }
+  .fc-label { font-family:'DM Mono',monospace; font-size:0.62rem; letter-spacing:0.14em; color:var(--text-dim); margin-bottom:0.4rem; }
+  .fc-q { font-size:0.9rem; font-weight:500; line-height:1.45; }
+  .fc-a { font-size:0.85rem; color:var(--text-muted); line-height:1.5; }
+  .fc-hint { font-size:0.7rem; color:var(--text-dim); margin-top:0.5rem; font-style:italic; }
+
+  /* QUIZ */
+  .opa-q { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.15rem; margin-bottom:1.1rem; }
+  .opa-q p { font-size:0.92rem; margin-bottom:0.75rem; font-weight:500; line-height:1.5; }
+  .opa-options { display:grid; gap:0.35rem; }
+  .opa-opt { padding:0.45rem 0.8rem; border-radius:5px; border:1px solid var(--border); font-size:0.84rem; cursor:pointer; transition:all 0.2s; background:var(--surface); color:var(--text-muted); text-align:left; font-family:'DM Sans',sans-serif; line-height:1.4; }
+  .opa-opt:hover:not(:disabled) { border-color:var(--blue); color:var(--text); }
+  .opa-opt.correct { background:rgba(76,175,125,0.15); border-color:var(--green); color:var(--green); }
+  .opa-opt.wrong { background:rgba(224,90,90,0.1); border-color:var(--red); color:var(--red); }
+  .opa-exp { margin-top:0.75rem; padding:0.65rem 0.85rem; background:rgba(200,168,75,0.07); border-left:3px solid var(--gold); border-radius:0 4px 4px 0; font-size:0.82rem; color:var(--text-muted); display:none; line-height:1.55; }
+  .opa-exp.show { display:block; }
+
+  .score-display { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; gap:1rem; }
+  .score-num { font-family:'DM Serif Display',serif; font-size:2rem; color:var(--gold); }
+  .score-label { font-size:0.85rem; color:var(--text-muted); }
+  .reset-btn { margin-left:auto; padding:0.35rem 0.9rem; border-radius:5px; border:1px solid var(--border); background:none; color:var(--text-muted); font-family:'DM Mono',monospace; font-size:0.72rem; cursor:pointer; letter-spacing:0.05em; transition:all 0.2s; }
+  .reset-btn:hover { border-color:var(--gold-dim); color:var(--gold); }
+
+  /* STEPS */
+  .step { display:flex; gap:1rem; margin-bottom:0.9rem; padding:0.9rem 1rem; background:var(--card); border:1px solid var(--border); border-radius:8px; align-items:flex-start; }
+  .step-num { width:28px; height:28px; border-radius:50%; background:var(--gold-dim); color:#0a0d0f; font-weight:700; font-size:0.78rem; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-family:'DM Mono',monospace; }
+  .step-body h4 { font-size:0.9rem; font-weight:600; margin-bottom:0.25rem; }
+  .step-body p { font-size:0.84rem; color:var(--text-muted); }
+  .step-body ul { margin-top:0.3rem; padding-left:1rem; }
+  .step-body ul li { font-size:0.82rem; color:var(--text-muted); margin:0.15rem 0; }
+
+  /* DRUG TABLE accent */
+  .drug-name { font-family:'DM Mono',monospace; color:var(--teal); font-weight:500; }
+
+  /* MNEMONIC */
+  .mnemonic { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.1rem; margin-bottom:1rem; }
+  .mnemonic .letter { font-family:'DM Serif Display',serif; font-size:1.4rem; color:var(--gold); margin-right:0.4rem; }
+  .mnemonic .word { font-size:0.9rem; color:var(--text-muted); }
+
+  /* FLOW */
+  .flow { display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; margin:0.75rem 0; }
+  .flow-box { background:var(--card); border:1px solid var(--border); border-radius:5px; padding:0.3rem 0.7rem; font-size:0.82rem; }
+  .flow-arr { color:var(--text-dim); font-size:1rem; }
+
+  /* SCROLL TOP */
+  .scroll-top { position:fixed; bottom:1.5rem; right:1.5rem; width:36px; height:36px; border-radius:50%; background:var(--gold); color:#0a0d0f; border:none; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; opacity:0.7; transition:opacity 0.2s; z-index:50; }
+  .scroll-top:hover { opacity:1; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('overview',this)">Overview</button>
+    <button class="nav-btn" onclick="show('ausc',this)">Auscultation</button>
+    <button class="nav-btn" onclick="show('ecg',this)">ECG</button>
+    <button class="nav-btn" onclick="show('rads',this)">Radiographs</button>
+    <button class="nav-btn" onclick="show('mmvd',this)">MMVD</button>
+    <button class="nav-btn" onclick="show('dcm',this)">DCM</button>
+    <button class="nav-btn" onclick="show('hcm',this)">HCM</button>
+    <button class="nav-btn" onclick="show('upper',this)">Upper Airway</button>
+    <button class="nav-btn" onclick="show('lower',this)">Lower Airway</button>
+    <button class="nav-btn" onclick="show('gi',this)">GI · Oral/Esoph</button>
+    <button class="nav-btn" onclick="show('stomach',this)">GI · Stomach</button>
+    <button class="nav-btn" onclick="show('drugs',this)">Drug Reference</button>
+    <button class="nav-btn" onclick="show('flashcards',this)">Flashcards</button>
+    <button class="nav-btn" onclick="show('quiz',this)">Quiz</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ====== OVERVIEW ====== -->
+<div class="section active" id="overview">
+  <div class="hero">
+    <div style="margin-bottom:0.6rem;"><span class="badge badge-gold">EXAM 3 · SAM I · 2026</span></div>
+    <h1>Small Animal Medicine I<br>Study Guide</h1>
+    <p>By David Machado</p>
+    <p>Cardiology · Respiratory · Gastrointestinal — all lectures, all objectives</p>
+  </div>
+
+  <div class="alert alert-gold">⭐ <span><strong>Exam scope:</strong> Auscultation + ECG + Radiographs · MMVD · DCM · HCM · Upper Airway · Lower Airway · Oral/Pharynx/Esophagus · Stomach Disorders</span></div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3><span class="badge badge-teal">Cardiology</span> Diagnostics</h3>
+      <ul>
+        <li>Cardiac blood flow pathway — all 4 chambers</li>
+        <li>S1, S2, gallops (S3/S4), mid-systolic click</li>
+        <li>Murmur grading 1–6/6 + location + timing</li>
+        <li>ECG: P wave, QRS, T wave; arrhythmias</li>
+        <li>VHS &amp; VLAS — normal values, breed differences</li>
+        <li>Pulmonary edema pattern on radiographs</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="badge badge-blue">Cardiology</span> Diseases</h3>
+      <ul>
+        <li>MMVD — most common small dog (&lt;20 kg)</li>
+        <li>DCM — large dogs, occult phase, Dobermans</li>
+        <li>HCM — cats, no murmur ≠ no disease</li>
+        <li>ACVIM staging A→B1→B2→C→D for all three</li>
+        <li>EPIC trial — pimobendan in B2</li>
+        <li>ATE — HCM complication, hind limb paralysis</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="badge badge-orange">Respiratory</span> Airways</h3>
+      <ul>
+        <li>Upper: nasal cavity anatomy, stertor vs stridor</li>
+        <li>Fungal rhinitis vs neoplasia — imaging DDx</li>
+        <li>BOAS components (4 anomalies)</li>
+        <li>Feline asthma — bronchial pattern, atelectasis</li>
+        <li>NCPE — seizures, trauma, electrocution</li>
+        <li>Nodular lung: mets vs fungal vs eosinophilic</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="badge badge-green">GI</span> Upper Tract</h3>
+      <ul>
+        <li>Regurgitation vs vomiting (pH, retching, bile)</li>
+        <li>Dysphagia, halitosis, ptyalism, sialorrhea</li>
+        <li>Megaesophagus — elevated feeding strategy</li>
+        <li>Esophagitis — drug causes, PPI treatment</li>
+        <li>Esophageal FB — thoracic inlet, heart base, diaphragm</li>
+        <li>Oral neoplasia — melanoma 60–80% metastatic</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="badge badge-purple">GI</span> Stomach</h3>
+      <ul>
+        <li>GDV — large breed, life-threatening, rotation</li>
+        <li>Acute vs chronic gastritis — workup differences</li>
+        <li>Gastric ulcers — NSAIDs, corticosteroids, MCT, renal</li>
+        <li>Hypertrophic pyloric gastropathy — Boxers</li>
+        <li>Gastric neoplasia — adenocarcinoma (dogs), lymphoma (cats)</li>
+        <li>Hematemesis differentials</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="badge badge-gold">Must Know</span> High-Yield Pearls</h3>
+      <ul>
+        <li>Continuous murmur = PDA (pathognomonic in young)</li>
+        <li>Cat: no murmur ≠ no HCM — gallop rhythm is key</li>
+        <li>RRR ≥30/min at rest → developing CHF</li>
+        <li>VLAS &gt;2.3 = significant LA enlargement (B2)</li>
+        <li>Esophagitis drugs: tetracyclines, clindamycin, NSAIDs</li>
+        <li>Aspergillus: bone lysis, septum intact — neoplasia: crosses septum</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sec-title" style="font-size:1.15rem;">Disease → Species → Treatment at a glance</div>
+  <div class="pattern-row">
+    <div class="pattern-box">
+      <h4 class="hl-teal">MMVD · SMALL DOGS</h4>
+      <div class="row">B2: <span class="hl-gold">Pimobendan</span></div>
+      <div class="row">Stage C: <span class="up">Furosemide</span></div>
+      <div class="row">+ <span class="hl-blue">ACEi</span> + pimobendan</div>
+      <div class="row">± <span class="wri">Spironolactone</span></div>
+      <div class="row" style="margin-top:0.4rem; font-size:0.78rem; color:var(--text-dim);">Degenerative valve → MR</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-blue">DCM · LARGE DOGS</h4>
+      <div class="row">Occult: <span class="hl-gold">Pimobendan early</span></div>
+      <div class="row">Arrhythmia: <span class="hl-orange">anti-arrhythmics</span></div>
+      <div class="row">Diet: <span class="up">avoid legumes</span></div>
+      <div class="row">Taurine: <span class="hl-green">supplement if low</span></div>
+      <div class="row" style="margin-top:0.4rem; font-size:0.78rem; color:var(--text-dim);">Systolic dysfunction</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-purple">HCM · CATS</h4>
+      <div class="row">B2+: <span class="hl-gold">Clopidogrel</span></div>
+      <div class="row">CHF: <span class="up">Furosemide</span></div>
+      <div class="row">Effusion: <span class="hl-teal">Thoracocentesis</span></div>
+      <div class="row">ATE: <span class="wri">emergency</span></div>
+      <div class="row" style="margin-top:0.4rem; font-size:0.78rem; color:var(--text-dim);">Diastolic dysfunction, no murmur!</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-green">GI EMERGENCIES</h4>
+      <div class="row">GDV: <span class="up">IMMEDIATE Sx</span></div>
+      <div class="row">Esoph FB: <span class="hl-gold">endoscopy first</span></div>
+      <div class="row">Esophagitis: <span class="hl-blue">PPI + prokinetic</span></div>
+      <div class="row">Neoplasia: <span class="wri">surgery ± chemo</span></div>
+      <div class="row" style="margin-top:0.4rem; font-size:0.78rem; color:var(--text-dim);">Always confirm regurg vs vomiting</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-orange">AIRWAY PEARLS</h4>
+      <div class="row">Aspergillus: <span class="hl-red">bone lysis</span></div>
+      <div class="row">Neoplasia: <span class="up">crosses septum</span></div>
+      <div class="row">BOAS: <span class="hl-orange">4 anomalies</span></div>
+      <div class="row">Asthma: <span class="hl-purple">bronchial pattern</span></div>
+      <div class="row" style="margin-top:0.4rem; font-size:0.78rem; color:var(--text-dim);">Stertor ≠ Stridor</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== AUSCULTATION ====== -->
+<div class="section" id="ausc">
+  <div class="sec-title">Cardiovascular Auscultation</div>
+  <div class="sec-sub">Cardiac blood flow, heart sounds, murmur description, extra sounds</div>
+
+  <div class="alert alert-gold">⭐ Objective: Describe normal cardiac blood flow, grade and describe murmurs, identify extra heart sounds and their clinical significance</div>
+
+  <div class="sub-title">Blood Flow Pathway — Know Every Step</div>
+  <div class="flow">
+    <div class="flow-box" style="border-color:var(--blue);">Vena Cava</div><div class="flow-arr">→</div>
+    <div class="flow-box">Right Atrium</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="color:var(--gold);">Tricuspid Valve</div><div class="flow-arr">→</div>
+    <div class="flow-box">Right Ventricle</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="color:var(--gold);">Pulmonic Valve</div><div class="flow-arr">→</div>
+    <div class="flow-box">Pulmonary Artery</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="color:var(--green);">Lungs (O₂)</div>
+  </div>
+  <div class="flow">
+    <div class="flow-box" style="color:var(--green);">Pulmonary Veins</div><div class="flow-arr">→</div>
+    <div class="flow-box">Left Atrium</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="color:var(--gold);">Mitral Valve</div><div class="flow-arr">→</div>
+    <div class="flow-box">Left Ventricle</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="color:var(--gold);">Aortic Valve</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="border-color:var(--red);">Aorta → Body</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Heart Sounds</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--teal);">Normal Sounds</h3>
+      <ul>
+        <li><strong>S1</strong> — AV valve closure = START of systole (lub)</li>
+        <li><strong>S2</strong> — Semilunar valve closure = END of systole / start of diastole (dub)</li>
+        <li>Normal rhythm: lub-DUB … lub-DUB …</li>
+        <li>Use diaphragm for high-pitched sounds (S1, S2, most murmurs)</li>
+        <li>Use bell for low-pitched sounds (gallops)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Abnormal Extra Sounds</h3>
+      <ul>
+        <li><strong>S3 gallop</strong> — early diastole; rapid filling into dilated ventricle → DCM</li>
+        <li><strong>S4 gallop</strong> — late diastole; atrial contraction into stiff ventricle → HCM</li>
+        <li><strong>Mid-systolic click</strong> — prolapsing mitral leaflet → MMVD</li>
+        <li>Gallops = extra SOUNDS, not rhythms (rhythm = ECG term)</li>
+        <li>Cadence like galloping horse: "Ken-TUC-ky"</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Murmur Description — Always State All Three</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Descriptor</th><th>Options</th><th>Clinical Relevance</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">Grade (Loudness)</td><td>1/6 → 6/6</td><td>Grade ≥5 = palpable thrill; Grade 6 = heard off chest. Grade ≠ severity of disease!</td></tr>
+        <tr><td class="hl">Location</td><td>Left apical, left basilar, right apical, right sternal</td><td>Points to valve/lesion of origin</td></tr>
+        <tr><td class="hl">Timing</td><td>Systolic, diastolic, continuous, to-and-fro</td><td>Continuous in young = PDA. Diastolic = insufficiency or stenosis</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Murmur Grade Table</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Grade</th><th>Characteristics</th><th>Memory Hook</th></tr></thead>
+      <tbody>
+        <tr><td class="hl-gold">1/6</td><td>Only audible in very quiet room after several minutes of careful listening</td><td>You almost missed it</td></tr>
+        <tr><td class="hl-gold">2/6</td><td>Soft and focal; does not radiate</td><td>Focal, stay put</td></tr>
+        <tr><td class="hl-gold">3/6</td><td>Easily heard; radiates locally on same side of chest</td><td>Radiates same side</td></tr>
+        <tr><td class="hl-gold">4/6</td><td>Easily heard; radiates to opposite side of chest</td><td>Crosses to other side</td></tr>
+        <tr><td class="hl-gold">5/6</td><td>4/6 features + palpable precordial thrill</td><td>You can FEEL it</td></tr>
+        <tr><td class="hl-gold">6/6</td><td>5/6 features + heard with stethoscope ≥1 cm from chest surface</td><td>Stethoscope OFF the chest</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Location → Likely Diagnosis</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Location</th><th>Timing</th><th>Top Differential(s)</th></tr></thead>
+      <tbody>
+        <tr><td class="hl">Left apical</td><td class="hl-green">Systolic</td><td>MMVD, DCM, HCM</td></tr>
+        <tr><td class="hl">Left basilar</td><td class="hl-green">Systolic</td><td>Subaortic stenosis (SAS), Pulmonic stenosis (PS), Physiologic</td></tr>
+        <tr><td class="hl">Right apical</td><td class="hl-green">Systolic</td><td>Tricuspid valve disease</td></tr>
+        <tr><td class="hl">Right cranial/sternal</td><td class="hl-green">Systolic</td><td>Ventricular septal defect (VSD)</td></tr>
+        <tr><td class="hl">Any</td><td class="hl-red">Continuous</td><td><strong>PDA</strong> — pathognomonic in young animals!</td></tr>
+        <tr><td class="hl">Any</td><td class="hl-blue">Diastolic</td><td>Aortic/pulmonic insufficiency, mitral/tricuspid stenosis</td></tr>
+        <tr><td class="hl">Any</td><td>Systolic + Diastolic</td><td>Aortic stenosis + aortic insufficiency (two separate lesions)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-red"><strong>Pearl:</strong> A continuous murmur in a young animal is pathognomonic for PDA until proven otherwise. PDA is surgically correctable — excellent prognosis if caught early. Untreated → irreversible cardiac damage and death.</div>
+</div>
+
+<!-- ====== ECG ====== -->
+<div class="section" id="ecg">
+  <div class="sec-title">Electrocardiography (ECG)</div>
+  <div class="sec-sub">Conduction system, wave interpretation, arrhythmia recognition</div>
+
+  <div class="alert alert-gold">⭐ Objective: Describe the cardiac conduction system, identify normal ECG waves, recognize common arrhythmias</div>
+
+  <div class="sub-title">Conduction System — In Order</div>
+  <div class="flow">
+    <div class="flow-box" style="border-color:var(--gold); color:var(--gold);">SA Node (pacemaker)</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box">Atrial depolarization → <strong>P wave</strong></div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box" style="border-color:var(--gold); color:var(--gold);">AV Node (delay)</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box">Bundle of His → Bundle branches → Purkinje</div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box">Ventricular depolarization → <strong>QRS</strong></div>
+    <div class="flow-arr">→</div>
+    <div class="flow-box">Repolarization → <strong>T wave</strong></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">ECG Waves — What Each Represents</div>
+  <div class="grid3">
+    <div class="card">
+      <h3 style="color:var(--blue);">P Wave</h3>
+      <p>Atrial depolarization → atria contract. If absent: atrial fibrillation. If abnormal shape: atrial enlargement.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold);">QRS Complex</h3>
+      <p>Ventricular depolarization → ventricles contract. Wide/bizarre QRS = abnormal conduction or ventricular ectopy (VPC).</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--orange);">T Wave</h3>
+      <p>Ventricular repolarization — ventricles reset. T wave changes suggest electrolyte disturbances (esp. K⁺) or ischemia.</p>
+    </div>
+  </div>
+
+  <div class="sub-title">Common Arrhythmias — Recognize and Associate</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Arrhythmia</th><th>ECG Features</th><th>Common Association</th><th>Clinical Significance</th></tr></thead>
+      <tbody>
+        <tr><td class="hl hl-green">Sinus Rhythm</td><td>P before every QRS; regular; normal rate (dog 60–160, cat 120–240 bpm)</td><td>Normal</td><td>Normal</td></tr>
+        <tr><td class="hl">Sinus Bradycardia</td><td>Normal P-QRS; rate below normal; regular</td><td>Vagal tone, hypothyroid, drugs, athletes</td><td>Treat if symptomatic (atropine, pacemaker)</td></tr>
+        <tr><td class="hl">Sinus Tachycardia</td><td>Normal P-QRS; rate above normal; regular</td><td>Pain, fear, fever, CHF, hypovolemia</td><td>Treat underlying cause</td></tr>
+        <tr><td class="hl hl-red">Atrial Fibrillation (AF)</td><td>No P waves; irregular "f" waves; irregular R-R intervals</td><td>DCM (dogs), large atria, cats with HCM</td><td>Rate control with diltiazem/digoxin</td></tr>
+        <tr><td class="hl hl-orange">VPC (ventricular)</td><td>Wide, bizarre QRS; no preceding P wave; compensatory pause</td><td>DCM (Dobermans), cardiac disease, GDV, systemic illness</td><td>≥50 VPCs/24h in Dobermans = treat</td></tr>
+        <tr><td class="hl">SVT</td><td>Normal QRS; very fast; P may be buried</td><td>Structural disease, accessory pathways</td><td>Vagal maneuvers, antiarrhythmics</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-blue"><strong>VPCs in DCM:</strong> In Dobermans, ≥50 VPCs per 24-hour Holter = occult DCM + indication for treatment even before echo changes are seen. ECG/Holter is the most sensitive screening tool for early arrhythmic DCM.</div>
+</div>
+
+<!-- ====== RADS ====== -->
+<div class="section" id="rads">
+  <div class="sec-title">Thoracic Radiographs</div>
+  <div class="sec-sub">Cardiac sizing, pulmonary patterns, LA enlargement assessment</div>
+
+  <div class="alert alert-gold">⭐ Objective: Apply VHS/VLAS scoring, identify cardiomegaly and pulmonary edema, distinguish left vs right sided failure on rads</div>
+
+  <div class="sub-title">Vertebral Heart Score (VHS)</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--gold);">How to Measure</h3>
+      <ul>
+        <li>On lateral radiograph — measure the long axis of heart (apex to base)</li>
+        <li>Measure the short axis (widest point perpendicular to long)</li>
+        <li>Compare each to vertebral body length starting at T4</li>
+        <li>Sum the two measurements in vertebral units = VHS</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--teal);">Normal Values</h3>
+      <ul>
+        <li>Dogs: ≤10.5 vertebrae (breed variation — Cavaliers higher baseline)</li>
+        <li>Cats: ≤8 vertebrae</li>
+        <li>&gt;10.5 (dog) or &gt;8 (cat) = cardiomegaly</li>
+        <li>Compare serial rads — change over time matters more than single value</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-title">Vertebral Left Atrial Score (VLAS)</div>
+  <div class="callout"><strong>VLAS &gt;2.3</strong> = significant left atrial enlargement → meets one of the criteria for MMVD Stage B2. Measured on lateral view by comparing LA size to vertebral body units. Critical for identifying preclinical dogs who need treatment.</div>
+
+  <div class="sub-title">Radiographic Patterns — Know What Each Looks Like</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Finding</th><th>Radiographic Appearance</th><th>Clinical Meaning</th></tr></thead>
+      <tbody>
+        <tr><td class="hl hl-red">Pulmonary edema (L-CHF)</td><td>Perihilar/caudodorsal interstitial → alveolar pattern; ground glass opacity; air bronchograms in severe cases</td><td>Left-sided CHF — furosemide urgently needed</td></tr>
+        <tr><td class="hl hl-blue">Pleural effusion (R-CHF)</td><td>Blunting of costophrenic angles; "fluid lines"; collapsed lung lobes; loss of cardiac silhouette</td><td>Right-sided CHF (HCM cats, tricuspid disease) or other causes</td></tr>
+        <tr><td class="hl hl-orange">Cardiomegaly</td><td>Enlarged cardiac silhouette; tracheal elevation; loss of caudal waist</td><td>Use VHS to quantify; common in MMVD, DCM, HCM</td></tr>
+        <tr><td class="hl">LA enlargement</td><td>Soft tissue density "sausage" behind carina on lateral; carina angle &gt;90° on VD; VLAS &gt;2.3</td><td>Key for MMVD staging B2 — warrants treatment</td></tr>
+        <tr><td class="hl hl-green">Alveolar pattern</td><td>Fluffy opacity consolidating alveoli; air bronchograms; lobar distribution</td><td>Edema, pneumonia, hemorrhage, neoplasia</td></tr>
+        <tr><td class="hl">Bronchial pattern</td><td>"Donuts" (airway end-on) and "tramlines" (airway on side); thickened airway walls</td><td>Feline asthma, chronic bronchitis</td></tr>
+        <tr><td class="hl">Nodular pattern</td><td>Multiple discrete nodular opacities; well-defined margins</td><td>Mets, fungal (blasto, histo), eosinophilic</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-teal"><strong>Cardiomegaly assessment:</strong> Cardiothoracic ratio on DV/VD is quick but less precise. VHS/VLAS on lateral is slower but more objective and reproducible. Always report both projections. Heart size on lateral is most important for VHS.</div>
+</div>
+
+<!-- ====== MMVD ====== -->
+<div class="section" id="mmvd">
+  <div class="sec-title">Myxomatous Mitral Valve Disease</div>
+  <div class="sec-sub">Most common heart disease in small dogs (&lt;20 kg) · Degenerative, not infectious</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Describe pathophysiology, apply ACVIM staging, state diagnostic criteria for each stage, list treatment per stage, know EPIC trial significance</div>
+
+  <div class="callout callout-red"><strong>Do NOT confuse with endocarditis:</strong> MMVD = degenerative myxomatous change of valve leaflets/chordae. Endocarditis = infectious/inflammatory. Completely different disease, treatment, prognosis.</div>
+
+  <div class="sub-title">Pathophysiology</div>
+  <div class="flow">
+    <div class="flow-box">Valve leaflet thickening (myxomatous degeneration)</div><div class="flow-arr">→</div>
+    <div class="flow-box">Mitral regurgitation (MR)</div><div class="flow-arr">→</div>
+    <div class="flow-box">LA volume overload</div><div class="flow-arr">→</div>
+    <div class="flow-box">LV eccentric hypertrophy</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="border-color:var(--red);">Pulmonary edema (CHF)</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">ACVIM Staging — MMVD</div>
+  <div class="stage-row">
+    <div class="stage-box">
+      <div class="stage-label" style="color:var(--text-muted);">A</div>
+      <div class="stage-name">PREDISPOSED</div>
+      <div class="stage-desc">At-risk breed. No murmur. No disease. Cavalier, Dachshund, Poodle</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-green">No treatment</span></div>
+    </div>
+    <div class="stage-box">
+      <div class="stage-label" style="color:var(--blue);">B1</div>
+      <div class="stage-name">MURMUR ONLY</div>
+      <div class="stage-desc">Murmur present. Echo/rads = no enlargement. May never progress</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-green">No treatment proven</span></div>
+    </div>
+    <div class="stage-box warn-stage">
+      <div class="stage-label" style="color:var(--orange);">B2</div>
+      <div class="stage-name">ENLARGED HEART</div>
+      <div class="stage-desc">Murmur + definitive cardiac enlargement. No CHF yet. Expected to progress</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-orange">Pimobendan</span></div>
+    </div>
+    <div class="stage-box danger-stage">
+      <div class="stage-label" style="color:var(--red);">C</div>
+      <div class="stage-name">CHF</div>
+      <div class="stage-desc">Has or had CHF. Compensated = past CHF controlled. Decompensated = active CHF</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-red">Furo + Pimo + ACEi</span></div>
+    </div>
+    <div class="stage-box danger-stage">
+      <div class="stage-label" style="color:var(--red);">D</div>
+      <div class="stage-name">REFRACTORY</div>
+      <div class="stage-desc">Standard therapy fails. CHF not controlled on typical doses</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-red">Escalate diuretics</span></div>
+    </div>
+  </div>
+
+  <div class="sub-title">B2 Treatment Criteria — Both Must Be Met</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--gold);">Echo criteria (any one)</h3>
+      <ul>
+        <li>LA:Ao ratio ≥ 1.6 on echocardiogram</li>
+        <li>Normalized LV internal diameter in diastole (LVIDDN) above breed-specific threshold</li>
+        <li>Echo is required to accurately distinguish B1 from B2</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--teal);">Radiographic support</h3>
+      <ul>
+        <li>VLAS &gt;2.3 on lateral radiograph</li>
+        <li>VHS above breed-specific upper limit</li>
+        <li>Rads are most helpful for B2 vs C distinction (edema)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout"><strong>EPIC Trial:</strong> Showed that pimobendan in preclinical B2 dogs delays the onset of CHF by ~15 months and extends time to cardiac-related death. This is the evidence base for treating B2 even without clinical signs.</div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Complications to Know</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--orange);">Structural complications</h3>
+      <ul>
+        <li>Ruptured chordae tendineae → acute/fulminant CHF</li>
+        <li>Left atrial tear → pericardial effusion → tamponade</li>
+        <li>Interatrial tear → right heart overload → right-sided CHF (ascites)</li>
+        <li>Postcapillary pulmonary hypertension → eventual R-sided CHF</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Clinical Pearls</h3>
+      <ul>
+        <li>Murmur grade does NOT = ACVIM stage — staging requires imaging</li>
+        <li>Cough in MMVD is often non-cardiac OR due to LA compression of LMB</li>
+        <li>RRR ≥30/min at rest = red flag → evaluate for pulmonary edema</li>
+        <li>Some develop atrial fibrillation as a secondary arrhythmia</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== DCM ====== -->
+<div class="section" id="dcm">
+  <div class="sec-title">Dilated Cardiomyopathy (DCM)</div>
+  <div class="sec-sub">Most common in large/giant breed dogs · Systolic dysfunction · Arrhythmias</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Describe pathophysiology, know DCM staging (no B1/B2), identify screening protocol for Dobermans, explain diet-associated DCM</div>
+
+  <div class="sub-title">Pathophysiology</div>
+  <div class="flow">
+    <div class="flow-box">Myocardial degeneration/dysfunction</div><div class="flow-arr">→</div>
+    <div class="flow-box">Systolic failure (↓ contractility)</div><div class="flow-arr">→</div>
+    <div class="flow-box">Eccentric dilation (all chambers)</div><div class="flow-arr">→</div>
+    <div class="flow-box">MR + arrhythmias</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="border-color:var(--red);">CHF or sudden death</div>
+  </div>
+
+  <div class="callout callout-blue"><strong>Key difference from MMVD:</strong> No B1/B2 sub-staging in DCM. Dogs go A → Occult B → C → D. A murmur may be ABSENT in early DCM — do not rely on auscultation alone!</div>
+
+  <div class="sub-title">Staging — DCM</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Description</th><th>Key Findings</th><th>Treatment</th></tr></thead>
+      <tbody>
+        <tr><td class="hl-green">A</td><td>Predisposed breed, no disease</td><td>Doberman, Great Dane, Irish Wolfhound, Boxer, Cocker</td><td>Screening: echo + ECG/Holter + NT-proBNP annually</td></tr>
+        <tr><td class="hl-orange">Occult B</td><td>Disease present, no CHF</td><td>VPCs ≥50/24h on Holter AND/OR echo dilation; no murmur necessarily</td><td>Pimobendan if echo dysfunction; treat dangerous arrhythmias</td></tr>
+        <tr><td class="hl-red">C</td><td>Has or had CHF</td><td>Pulmonary edema, ascites</td><td>Same as MMVD Stage C: furosemide + pimobendan + ACEi</td></tr>
+        <tr><td class="hl-red">D</td><td>Refractory CHF</td><td>Standard meds inadequate</td><td>Escalate diuretics; torsemide; intensify all meds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Doberman Screening Protocol</div>
+  <div class="grid3">
+    <div class="card">
+      <h3 style="color:var(--teal);">ECG / Holter</h3>
+      <p>24-hour Holter monitor is gold standard. ≥50 VPCs/24h = positive. Annual screening recommended from age 3–4.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--blue);">Echocardiography</h3>
+      <p>Detects systolic dysfunction + chamber dilation. Can be positive even with zero VPCs — two separate presentations of occult DCM.</p>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--orange);">NT-proBNP</h3>
+      <p>Biomarker for cardiac stretch/wall stress. Elevated in occult DCM before clinical signs. Can guide when to pursue echo.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Diet-Associated DCM</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--red);">What to avoid</h3>
+      <ul>
+        <li>Legumes (peas, lentils, chickpeas, potatoes) in the top 10 ingredients</li>
+        <li>Grain-free boutique diets linked to diet-associated DCM (FDA investigation)</li>
+        <li>Taurine deficiency — especially in cats and some dog breeds (Golden Retrievers, Cocker Spaniels)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green);">Reversibility</h3>
+      <ul>
+        <li>Early diet change can reverse early disease in diet-associated cases</li>
+        <li>Supplement taurine if deficiency confirmed</li>
+        <li>Not all cases are reversible — genetic DCM in Dobermans is not diet-related</li>
+        <li>Always get a dietary history in any DCM patient</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== HCM ====== -->
+<div class="section" id="hcm">
+  <div class="sec-title">Hypertrophic Cardiomyopathy (HCM)</div>
+  <div class="sec-sub">Most common feline heart disease · Diastolic dysfunction · No murmur ≠ no disease</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Describe HCM pathophysiology, know HCM staging, identify ATE, know antithrombotic choice, rule out HCM mimics</div>
+
+  <div class="alert alert-red">⭐ Most important cat cardiac pearl: Up to 50% of HCM cats have NO audible murmur. A GALLOP RHYTHM is a stronger clinical clue than the absence of a murmur. Any cat with dyspnea + gallop → echo immediately.</div>
+
+  <div class="sub-title">Pathophysiology</div>
+  <div class="flow">
+    <div class="flow-box">LV concentric hypertrophy (thick wall)</div><div class="flow-arr">→</div>
+    <div class="flow-box">Diastolic dysfunction (stiff ventricle)</div><div class="flow-arr">→</div>
+    <div class="flow-box">LA pressure ↑ → LA dilation</div><div class="flow-arr">→</div>
+    <div class="flow-box">ATE risk (thrombus)</div>
+  </div>
+  <div class="flow">
+    <div class="flow-box">LA enlargement</div><div class="flow-arr">→</div>
+    <div class="flow-box">Pulmonary edema OR pleural effusion</div><div class="flow-arr">→</div>
+    <div class="flow-box" style="border-color:var(--red);">CHF signs in cat</div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">HCM Staging (Cats)</div>
+  <div class="stage-row">
+    <div class="stage-box">
+      <div class="stage-label" style="color:var(--text-muted);">A</div>
+      <div class="stage-name">PREDISPOSED</div>
+      <div class="stage-desc">Maine Coon, Ragdoll, British SH. No disease yet. Screen with echo</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-green">None · check BP + T4</span></div>
+    </div>
+    <div class="stage-box">
+      <div class="stage-label" style="color:var(--blue);">B1</div>
+      <div class="stage-name">HCM, NORMAL LA</div>
+      <div class="stage-desc">LV hypertrophy confirmed. Normal LA size. No CHF</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-green">Recheck q6–12 mo</span></div>
+    </div>
+    <div class="stage-box warn-stage">
+      <div class="stage-label" style="color:var(--orange);">B2</div>
+      <div class="stage-name">LA ENLARGED</div>
+      <div class="stage-desc">LA enlarged on echo. High ATE risk. May have "smoke" in LA</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-orange">Clopidogrel</span></div>
+    </div>
+    <div class="stage-box danger-stage">
+      <div class="stage-label" style="color:var(--red);">C</div>
+      <div class="stage-name">CHF / ATE</div>
+      <div class="stage-desc">Pleural effusion, pulmonary edema, or hind limb ATE</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-red">O₂ + Furo + Thoracocentesis</span></div>
+    </div>
+    <div class="stage-box danger-stage">
+      <div class="stage-label" style="color:var(--red);">D</div>
+      <div class="stage-name">REFRACTORY</div>
+      <div class="stage-desc">Standard therapy fails</div>
+      <div style="margin-top:0.6rem;"><span class="badge badge-red">Escalate</span></div>
+    </div>
+  </div>
+
+  <div class="sub-title">Must Rule Out HCM Mimics (Before Labeling HCM)</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--orange);">Conditions that cause LV thickening</h3>
+      <ul>
+        <li><strong>Hyperthyroidism</strong> — Check T4; treat hyperthyroidism first → may resolve hypertrophy</li>
+        <li><strong>Systemic hypertension</strong> — Check BP (≥160 mmHg = HTN); treat with amlodipine</li>
+        <li><strong>Dehydration</strong> — Can make wall look thicker artifactually; reassess when hydrated</li>
+        <li>Aortic stenosis, infiltrative disease (lymphoma)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">ATE — Aortic Thromboembolism</h3>
+      <ul>
+        <li>Thrombus forms in enlarged LA → embolizes to aortic trifurcation (saddle thrombus)</li>
+        <li>Signs: acute hind limb paresis/paralysis, cold limbs, pale/cyanotic pads, extreme pain</li>
+        <li>Treatment: analgesia, anticoagulation, supportive care, address CHF</li>
+        <li>Prevention: clopidogrel (B2+); rivaroxaban as alternative</li>
+        <li>Prognosis: guarded; ≥40% mortality in acute phase</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-purple"><strong>Avoid empiric atenolol</strong> unless LVOTO/SAM (systolic anterior motion of mitral valve) is confirmed on echo. Giving atenolol blindly can be harmful in cats without LVOTO. SAM causes dynamic LV outflow tract obstruction — beta-blockers reduce the gradient.</div>
+</div>
+
+<!-- ====== UPPER AIRWAY ====== -->
+<div class="section" id="upper">
+  <div class="sec-title">Upper Airway Abnormalities</div>
+  <div class="sec-sub">Nasal cavity to trachea · Imaging-based approach · Radiographs + CT + Rhinoscopy</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Describe nasal anatomy, distinguish stertor vs stridor, differentiate bacterial/fungal/neoplastic rhinitis on imaging, identify BOAS components, diagnose tracheal collapse</div>
+
+  <div class="sub-title">Anatomy Review</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Nasal cavity structures</h3>
+      <ul>
+        <li>Divided L and R by nasal septum (cartilaginous rostral, fused to cribriform plate caudal)</li>
+        <li>Nasal turbinates (rostral) + Ethmoid turbinates (caudal) — thin scrolls of bone</li>
+        <li>Frontal sinuses (paired), maxillary recesses, small sphenoid sinuses</li>
+        <li>Best radiograph: open-mouth VD (requires heavy sedation/anesthesia)</li>
+        <li>CT: far superior anatomic detail; preferred when radiographs inconclusive</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Key clinical signs</h3>
+      <ul>
+        <li><strong>Stertor</strong> — low-pitched snoring from nose or pharynx; both inspiration AND expiration</li>
+        <li><strong>Stridor</strong> — high-pitched wheeze from larynx; typically INSPIRATORY only</li>
+        <li>Nasal discharge: serous → bacterial → mucopurulent → hemorrhagic (increasing severity)</li>
+        <li>Epistaxis, sneezing, facial deformity (advanced neoplasia)</li>
+        <li>Diagnostic approach: rads → CT → rhinoscopy + biopsy</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Nasal Disease — Radiographic Differential Diagnosis</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Condition</th><th>Bone lysis?</th><th>Septum?</th><th>Turbinates?</th><th>Soft tissue mass?</th><th>Key notes</th></tr></thead>
+      <tbody>
+        <tr><td class="hl-blue">Bacterial rhinitis</td><td class="hl-green">No lysis</td><td>Intact, visible</td><td>Thickened but present</td><td>Increased ST opacity</td><td>Often bilateral; look for dental disease, cleft palate, dysphagia as underlying cause</td></tr>
+        <tr><td class="hl-orange">Aspergillus</td><td class="hl-red">Turbinate destruction ("hollowed out")</td><td><strong>Intact</strong></td><td>Destroyed/absent</td><td>Minimal</td><td>German Shepherds; younger dogs; inhaled spores</td></tr>
+        <tr><td class="hl-purple">Cryptococcus</td><td>Possible lysis</td><td>Variable</td><td>Variable</td><td>Soft tissue mass</td><td>Cats; more ST opacity, less bone destruction than Aspergillus</td></tr>
+        <tr><td class="hl-red">Nasal neoplasia</td><td class="hl-red">Aggressive lysis</td><td class="hl-red"><strong>Crosses septum</strong></td><td>Destroyed</td><td>Extensive ST filling cavity</td><td>Adenocarcinoma most common; requires rhinoscopy + biopsy for Dx</td></tr>
+        <tr><td>Chronic bacterial/hyperplastic</td><td>No lysis</td><td>Intact</td><td>Thickened/hyperplastic</td><td>Bilateral, diffuse ST</td><td>Whippets, Dachshunds, cats post-viral URI; biopsy for definitive Dx</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-red"><strong>Key differentiator: nasal septum!</strong> Aspergillus = septum INTACT. Nasal neoplasia = septum CROSSED/DESTROYED. This single feature on imaging is your most reliable differentiator between fungal and neoplastic nasal disease.</div>
+
+  <div class="sub-title">BOAS — Brachycephalic Obstructive Airway Syndrome</div>
+  <div class="grid4">
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold); justify-content:center;">1</h3>
+      <p><strong>Stenotic nares</strong><br>Very narrow nostrils → reduced airflow</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold); justify-content:center;">2</h3>
+      <p><strong>Elongated soft palate</strong><br>Extends past epiglottis tip; turbulent flow</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold); justify-content:center;">3</h3>
+      <p><strong>Everted laryngeal saccules</strong><br>Sucked into airway by chronic neg. pressure</p>
+    </div>
+    <div class="card" style="text-align:center;">
+      <h3 style="color:var(--gold); justify-content:center;">4</h3>
+      <p><strong>Tracheal hypoplasia</strong><br>Variable; particularly Bulldogs</p>
+    </div>
+  </div>
+  <div class="callout callout-orange">Severe BOAS can progress to <strong>laryngeal/pharyngeal collapse</strong> — a severe, often irreversible complication. Clinical signs: noisy breathing, exercise intolerance, gagging when eating, acute respiratory distress in heat. Treat early with corrective surgery.</div>
+
+  <div class="sub-title">Other Upper Airway Conditions</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Nasopharyngeal Polyps (cats)</h3>
+      <ul>
+        <li>Inflammatory polyps — typically young cats</li>
+        <li>Develop in eustachian tube; extend into nasopharynx or middle ear</li>
+        <li>Radiograph: soft tissue opacity in normally gas-filled nasopharynx (lateral view best)</li>
+        <li>Treatment: endoscopic retroflexed scope removal; can be recurrent</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Tracheal Collapse</h3>
+      <ul>
+        <li>Small-breed dogs (Yorkshire Terrier, Pomeranian, Chihuahua)</li>
+        <li>Grade I–IV based on tracheal lumen reduction</li>
+        <li>Signs: goose-honk cough, exercise intolerance, cyanosis in severe cases</li>
+        <li>Tx: harness (not collar!), anti-tussives, bronchodilators; tracheal stent for severe/refractory</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== LOWER AIRWAY ====== -->
+<div class="section" id="lower">
+  <div class="sec-title">Lower Airway Abnormalities</div>
+  <div class="sec-sub">Feline asthma · Chronic bronchitis · Pneumonia · Fungal · Neoplasia · Edema</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Describe feline asthma, distinguish cardiogenic vs non-cardiogenic edema, know nodular pattern differentials, recognize fungal pneumonia, identify aspiration pneumonia risk factors</div>
+
+  <div class="sub-title">Lower Airway Diseases — Quick Overview</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Disease</th><th>Species</th><th>Radiograph Pattern</th><th>Key Features</th><th>Treatment</th></tr></thead>
+      <tbody>
+        <tr><td class="hl hl-purple">Feline Asthma</td><td>Cats</td><td>Bronchial pattern; possible lobar atelectasis</td><td>Sudden onset, dry cough, wheeze, end-expiratory push; eosinophilic inflammation</td><td>Bronchodilators (albuterol/terbutaline); corticosteroids (prednisolone/fluticasone)</td></tr>
+        <tr><td class="hl">Chronic Bronchitis</td><td>Dogs (mainly)</td><td>Bronchial pattern; may have air trapping</td><td>Cough &gt;2 months with no reversible cause; airway remodeling</td><td>Corticosteroids, bronchodilators, address underlying causes</td></tr>
+        <tr><td class="hl hl-orange">Aspiration Pneumonia</td><td>Dogs &gt; cats</td><td>Alveolar pattern, ventral lobes (right middle lobe most common)</td><td>Risk: megaesophagus, laryngeal paralysis, sedation, forced feeding; fever, productive cough</td><td>Antibiotics (broad-spectrum), supportive care, O₂; treat underlying cause</td></tr>
+        <tr><td class="hl hl-gold">Fungal Pneumonia</td><td>Dogs &gt; cats</td><td>Nodular pattern (dogs); diffuse interstitial (both species)</td><td>Blastomyces, Histoplasma, Aspergillus; young dogs outdoors; possible hilar lymphadenopathy</td><td>Azole antifungals (itraconazole, fluconazole); ± steroids in acute respiratory distress</td></tr>
+        <tr><td class="hl hl-red">Pulmonary Edema</td><td>Any</td><td>Perihilar/caudodorsal alveolar (cardiogenic); variable (NCPE)</td><td>Cardiogenic = L-CHF. NCPE = seizures, head trauma, electrocution, airway obstruction</td><td>Cardiogenic: furosemide urgently. NCPE: treat cause, O₂, supportive care</td></tr>
+        <tr><td class="hl hl-blue">Eosinophilic Disease</td><td>Dogs + cats</td><td>Nodular OR diffuse interstitial</td><td>Allergic/hypersensitivity; peripheral eosinophilia; may have mediastinal involvement</td><td>Corticosteroids; identify and remove allergen if possible</td></tr>
+        <tr><td class="hl">Pulmonary Neoplasia</td><td>Older dogs + cats</td><td>Nodular (primary: caudal lobes); may be cavitated; pleural effusion</td><td>Primary: carcinoma (bronchial gland, adenocarcinoma, SCC). Cats: lymphoma common. Metastatic more common than primary</td><td>Surgery if solitary + no mets; chemo for lymphoma</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Feline Asthma — Deep Dive</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Pathophysiology</h3>
+      <ul>
+        <li>Bronchoconstriction → airway obstruction</li>
+        <li>Smooth muscle hypertrophy + increased mucus production</li>
+        <li>Eosinophilic inflammation (implies allergic/hypersensitivity)</li>
+        <li>Secondary bacterial infection uncommon</li>
+        <li>Airway walls thicken → bronchial pattern on rads</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Serious Complication</h3>
+      <ul>
+        <li><strong>Bronchial plugging:</strong> mucus plug blocks large bronchus</li>
+        <li>No airflow distal → entire lobe becomes atelectatic</li>
+        <li>Lobar atelectasis may be permanent if plug not cleared</li>
+        <li>Right middle lobe most commonly affected</li>
+        <li>Shows as complete lobar opacification on rads</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-title">NCPE — Non-Cardiogenic Pulmonary Edema</div>
+  <div class="callout callout-blue"><strong>Remember NCPE causes (HIGH-YIELD):</strong> Seizures · Head trauma · Electrocution · Upper airway obstruction (BOAS, foreign body, choking, tracheal collapse) · Near-drowning. NCPE does NOT require diuretics — treat the underlying cause. Giving furosemide for seizure-related NCPE can worsen the patient.</div>
+
+  <div class="sub-title">Nodular Lung Pattern — Top 3 Differentials</div>
+  <div class="pattern-row">
+    <div class="pattern-box">
+      <h4 class="hl-red">NEOPLASIA (METS)</h4>
+      <div class="row">Multiple nodules</div>
+      <div class="row">Variable sizes</div>
+      <div class="row">Well-defined margins</div>
+      <div class="row">May cavitate</div>
+      <div class="row">Common in older animals</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-gold">FUNGAL (BLASTO, ETC)</h4>
+      <div class="row">Nodular pattern</div>
+      <div class="row">± Mediastinal lymph nodes</div>
+      <div class="row">Young outdoor dogs</div>
+      <div class="row">Systemic signs (weight loss)</div>
+      <div class="row">Serology, urine Ag tests</div>
+    </div>
+    <div class="pattern-box">
+      <h4 class="hl-blue">EOSINOPHILIC</h4>
+      <div class="row">Nodular OR interstitial</div>
+      <div class="row">May have eosinophilia</div>
+      <div class="row">Possible mediastinal involvement</div>
+      <div class="row">Allergic history</div>
+      <div class="row">Responsive to steroids</div>
+    </div>
+  </div>
+  <div class="callout callout-red"><strong>Pearl from lecture:</strong> These three can look virtually identical on radiographs. You often cannot differentiate without biopsy, cytology (BAL/FNA), or serology. Treat empirically only if steroids for eosinophilic disease won't harm a potentially fungal patient.</div>
+</div>
+
+<!-- ====== GI ORAL/ESOPH ====== -->
+<div class="section" id="gi">
+  <div class="sec-title">GI — Oral Cavity, Pharynx &amp; Esophagus</div>
+  <div class="sec-sub">Dysphagia · Megaesophagus · Esophagitis · Foreign bodies · Oral neoplasia</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Distinguish regurgitation vs vomiting, define dysphagia/halitosis/ptyalism, diagnose megaesophagus, identify drugs causing esophagitis, know esophageal FB management</div>
+
+  <div class="sub-title">Key Terminology</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Term</th><th>Definition</th><th>Mechanism / Common Causes</th></tr></thead>
+      <tbody>
+        <tr><td class="hl hl-gold">Dysphagia</td><td>Difficulty eating/swallowing</td><td>Oral pain, masses, foreign bodies, trauma, neuromuscular disease</td></tr>
+        <tr><td class="hl">Halitosis</td><td>Bad breath</td><td>Abnormal bacterial proliferation; dental disease most common; accompanies dysphagia</td></tr>
+        <tr><td class="hl">Ptyalism</td><td>True overproduction of saliva</td><td>Nausea, hepatic disease, toxins, seizures, hyperthermia</td></tr>
+        <tr><td class="hl">Sialorrhea / Pseudoptyalism</td><td>Normal saliva production but unable to swallow it</td><td>Oral pain, dysphagia, facial nerve paralysis — animal drools because it can't swallow</td></tr>
+        <tr><td class="hl">Regurgitation</td><td>Passive expulsion from mouth/pharynx/esophagus</td><td>Megaesophagus, esophagitis, FB, stricture, vascular ring anomaly</td></tr>
+        <tr><td class="hl">Vomiting</td><td>Active expulsion from stomach/intestines</td><td>Many GI, systemic, and toxic causes; requires retching</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Regurgitation vs. Vomiting — The Most Important Distinction</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Regurgitation</th><th>Vomiting</th></tr></thead>
+      <tbody>
+        <tr><td>Retching?</td><td class="hl-green">No</td><td class="hl-red">Yes (usually)</td></tr>
+        <tr><td>pH of material</td><td class="hl-green">≥ 7 (alkaline)</td><td class="hl-red">≤ 5 (acidic)</td></tr>
+        <tr><td>Bile in material?</td><td class="hl-green">No</td><td class="hl-red">Sometimes yes</td></tr>
+        <tr><td>Prodromal nausea?</td><td>No</td><td>Usually yes</td></tr>
+        <tr><td>Origin</td><td>Pharynx/esophagus</td><td>Stomach/intestines</td></tr>
+        <tr><td>Blood (if present)</td><td>Undigested (red)</td><td>Digested (coffee ground color) OR undigested</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Esophageal Disorders</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--orange);">Megaesophagus</h3>
+      <ul>
+        <li>Congenital: defect in vagal afferent innervation — no cure</li>
+        <li>Acquired: MG, hypothyroid, Addison's, lead toxicity, idiopathic — treat cause</li>
+        <li>Diagnosis: radiographs show dilation without obstruction; barium swallow; fluoroscopy</li>
+        <li>Management: <strong>Bailey chair</strong> (45° upright position), small frequent meals, vertical feeding</li>
+        <li>Cisapride may increase LES pressure</li>
+        <li>Risk: aspiration pneumonia — major complication and cause of death</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Esophagitis</h3>
+      <ul>
+        <li><strong>Drug causes:</strong> tetracyclines, clindamycin, ciprofloxacin, NSAIDs — especially in cats if not flushed with water</li>
+        <li><strong>Anesthesia:</strong> gastroesophageal reflux during procedure — very common</li>
+        <li>Diagnosis: esophagoscopy (endoscopy) — definitive. Contrast rads may show hiatal hernia</li>
+        <li>Treatment: PPI (omeprazole) — superior to H2 blockers + metoclopramide + sucralfate suspension</li>
+        <li>Prognosis: depends on severity; can cause strictures if untreated</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--blue);">Esophageal Foreign Bodies</h3>
+      <ul>
+        <li>Most common lodging sites: thoracic inlet, heart base/aortic arch, gastroesophageal junction</li>
+        <li>Diagnosis: plain chest rads — most visible; endoscopy confirms and treats</li>
+        <li><strong>Always check for:</strong> pneumomediastinum, pleural effusion → indicates perforation</li>
+        <li>Remove endoscopically if possible; smooth objects may be pushed into stomach</li>
+        <li>Sharp edges or perforation → thoracotomy</li>
+        <li>Post-removal: PPI + prokinetic agents</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Hiatal Hernia</h3>
+      <ul>
+        <li>Stomach (usually cardia) prolapses through diaphragm into thorax</li>
+        <li>Brachycephalic breeds predisposed (negative pressure from BOAS)</li>
+        <li>May be intermittent — push abdomen during radiograph to bring it out</li>
+        <li>Signs: regurgitation; may be asymptomatic lifelong</li>
+        <li>Treatment: surgical (good prognosis)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Oral Cavity Disorders</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--red);">Oral Neoplasia</h3>
+      <ul>
+        <li>Most are malignant: melanoma, SCC, fibrosarcoma</li>
+        <li><strong>Melanoma:</strong> 60–80% metastatic rate even when small-looking</li>
+        <li><strong>SCC (cats):</strong> almost always malignant, poor prognosis</li>
+        <li>Requires aggressive surgical excision with wide margins ± radiation</li>
+        <li>Always check regional lymph nodes and chest rads for staging</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--teal);">Sialocele</h3>
+      <ul>
+        <li>Saliva accumulation in subcutaneous tissue (duct obstruction/rupture)</li>
+        <li>Typical patient: 2–4 year old dog; German Shepherd, Miniature Poodle</li>
+        <li>Aspiration: thick mucoid fluid → confirms salivary origin</li>
+        <li>Treatment: drain + <strong>salivary gland resection</strong> (drain alone = recurrence)</li>
+        <li>Prognosis: excellent if correct gland removed</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STOMACH ====== -->
+<div class="section" id="stomach">
+  <div class="sec-title">GI — Disorders of the Stomach</div>
+  <div class="sec-sub">GDV · Gastritis · Ulcers · Pyloric disease · Neoplasia</div>
+
+  <div class="alert alert-gold">⭐ Objectives: Know GDV as emergency, distinguish acute vs chronic gastritis, list gastric ulcer causes, recognize hypertrophic pyloric gastropathy, know gastric neoplasia by species</div>
+
+  <div class="callout callout-red"><strong>GDV = Life-threatening emergency.</strong> Large and giant breed dogs. Stomach rotates (volvulus) → splenic torsion → vascular compromise → ischemia → shock → death if not treated immediately.</div>
+
+  <div class="sub-title">GDV — Gastric Dilatation-Volvulus</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--red);">Clinical signs</h3>
+      <ul>
+        <li>Non-productive retching/vomiting</li>
+        <li>Abdominal distension (tympanic on percussion)</li>
+        <li>Restlessness, pain, rapid deterioration</li>
+        <li>Shock: tachycardia, weak pulses, pale MM, CRT &gt;2s</li>
+        <li>Breeds: Great Dane, German Shepherd, Standard Poodle, Saint Bernard, Weimaraner</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--orange);">Management</h3>
+      <ul>
+        <li>Immediate IV fluid resuscitation — correct shock</li>
+        <li>Gastric decompression (trocarization or orogastric tube)</li>
+        <li>Radiographs: "reverse C" or "double bubble" sign of volvulus</li>
+        <li>Emergency surgery: detorsion, gastropexy (prevents recurrence)</li>
+        <li>Monitor for arrhythmias (VPCs common post-GDV)</li>
+        <li>Prognosis: guarded; mortality up to 30% even with treatment</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">Gastritis</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Acute Gastritis</h3>
+      <ul>
+        <li>Most common cause: dietary indiscretion ("garbage gut")</li>
+        <li>Usually self-limiting — 24–48 hours</li>
+        <li>Other causes: toxins, foreign body, parasites, drugs</li>
+        <li>Treatment: fasting, bland diet, antiemetics, fluids if severe</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--orange);">Chronic Gastritis</h3>
+      <ul>
+        <li>Persistent vomiting &gt;2 weeks without obvious cause</li>
+        <li>Requires workup: CBC, chem panel, abdominal imaging, endoscopy + biopsy</li>
+        <li>Causes: immune-mediated, H. pylori-like, IBD, parasites</li>
+        <li>Treatment: based on biopsy results (immunosuppression, antibiotics, diet change)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-title">Gastric Ulcers</div>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="color:var(--red);">Causes (HIGH-YIELD)</h3>
+      <ul>
+        <li>NSAIDs — inhibit prostaglandin → decreased mucosal protection (most common drug cause)</li>
+        <li>Corticosteroids — especially with concurrent NSAIDs</li>
+        <li>Mast cell tumors — histamine → gastric acid hypersecretion</li>
+        <li>Gastrinoma (Zollinger-Ellison syndrome) — rare but classic</li>
+        <li>Hepatic disease — decreased prostaglandin metabolism</li>
+        <li>Renal failure — uremia damages GI mucosa</li>
+        <li>Stress (shock, severe illness, surgery)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--green);">Diagnosis &amp; Treatment</h3>
+      <ul>
+        <li>Signs: hematemesis (coffee-ground or frank blood), melena, anorexia, abdominal pain</li>
+        <li>Diagnosis: endoscopy — definitive; rads and US can suggest but not confirm</li>
+        <li>Treatment: remove cause (stop NSAIDs!) + PPI (omeprazole) + sucralfate</li>
+        <li>Misoprostol — prostaglandin analog; prophylaxis in NSAID patients</li>
+        <li>Severe: blood transfusion, IV fluids, surgical repair if perforated</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sub-title">Pyloric and Neoplastic Conditions</div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Hypertrophic Pyloric Gastropathy</h3>
+      <ul>
+        <li>Outflow obstruction from pyloric hypertrophy</li>
+        <li>Predisposed breeds: Boxers, Bulldogs, Siamese cats</li>
+        <li>Signs: vomiting shortly after eating, undigested food in vomit</li>
+        <li>Diagnosis: ultrasound (thick pyloric wall), contrast rads (delayed emptying)</li>
+        <li>Treatment: surgical pyloroplasty (Heineke-Mikulicz) — excellent prognosis</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--red);">Gastric Neoplasia</h3>
+      <ul>
+        <li><strong>Dogs:</strong> Adenocarcinoma most common — advanced at diagnosis, poor prognosis</li>
+        <li><strong>Cats:</strong> Lymphoma most common — diffuse lesion; can respond to chemo</li>
+        <li>Leiomyoma/leiomyosarcoma — smooth muscle; more often benign/resectable</li>
+        <li>Signs: hyporexia, weight loss, hematemesis (late)</li>
+        <li>Diagnosis: ultrasound guided FNA, endoscopy + biopsy</li>
+        <li>Prognosis: adenocarcinoma very poor; lymphoma guarded but treatable</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ====== DRUG REFERENCE ====== -->
+<div class="section" id="drugs">
+  <div class="sec-title">Drug Quick Reference</div>
+  <div class="sec-sub">All cardiac, GI, and respiratory drugs for SAM I Exam 3</div>
+
+  <div class="sub-title">Cardiac Drugs</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Drug</th><th>Class</th><th>Mechanism</th><th>Use in SAM I</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="drug-name">Pimobendan</td><td>Inodilator</td><td>Ca++ sensitizer + PDE3 inhibitor → ↑ contractility + vasodilation</td><td>MMVD B2, C, D; DCM occult + CHF</td><td>EPIC trial — delays CHF 15 mo in B2. Give before CHF develops</td></tr>
+        <tr><td class="drug-name">Furosemide</td><td>Loop diuretic</td><td>Inhibits Na-K-Cl cotransporter in loop of Henle</td><td>CHF (Stage C, D) — remove excess fluid</td><td>First-line for pulmonary edema. Monitor BUN/Cr and electrolytes</td></tr>
+        <tr><td class="drug-name">Enalapril / Benazepril</td><td>ACE Inhibitor</td><td>Blocks angiotensin conversion → ↓ afterload + ↓ aldosterone</td><td>MMVD Stage C+; DCM Stage C+</td><td>Monitor renal values. Avoid in renal failure. Reduces cardiac remodeling</td></tr>
+        <tr><td class="drug-name">Spironolactone</td><td>Aldosterone antagonist</td><td>Blocks mineralocorticoid receptor → ↓ Na retention, ↓ K loss</td><td>MMVD Stage C; uncertain benefit in DCM Dobermans</td><td>Anti-fibrotic effect. May reduce remodeling. Anti-androgens effect in cats</td></tr>
+        <tr><td class="drug-name">Torsemide</td><td>Loop diuretic (potent)</td><td>Same as furosemide but more potent and longer acting</td><td>Stage D refractory CHF</td><td>Use when furosemide fails. Requires more careful monitoring</td></tr>
+        <tr><td class="drug-name">Clopidogrel</td><td>Antiplatelet (P2Y12 inhibitor)</td><td>Irreversibly blocks ADP receptor on platelets</td><td>HCM B2+ — ATE prevention in cats</td><td>FATCAT trial superior to aspirin. First-line for feline HCM antithrombotic</td></tr>
+        <tr><td class="drug-name">Rivaroxaban</td><td>Direct Xa inhibitor (anticoagulant)</td><td>Blocks Factor Xa → prevents thrombus formation</td><td>HCM B2+ (alternative to clopidogrel)</td><td>Newer option; anticoagulant (not just antiplatelet). Under investigation in cats</td></tr>
+        <tr><td class="drug-name">Diltiazem</td><td>Calcium channel blocker</td><td>Slows AV nodal conduction</td><td>Rate control for atrial fibrillation</td><td>Does not cardiovert AF — only slows ventricular rate. Also mild negative inotrope</td></tr>
+        <tr><td class="drug-name">Digoxin</td><td>Cardiac glycoside</td><td>↑ vagal tone, slows AV node; mild positive inotropy</td><td>AF rate control; end-stage CHF</td><td>Narrow therapeutic index. Monitor serum levels. Toxicity: anorexia, vomiting, arrhythmias</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">GI Drugs</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Drug</th><th>Class</th><th>Mechanism</th><th>Use</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="drug-name">Omeprazole</td><td>Proton Pump Inhibitor (PPI)</td><td>Irreversibly blocks H⁺/K⁺-ATPase (proton pump)</td><td>Esophagitis, gastric ulcers, reflux</td><td>Superior to H2 blockers. Give 30 min before meals for best effect</td></tr>
+        <tr><td class="drug-name">Famotidine</td><td>H2 receptor antagonist</td><td>Blocks histamine H2 receptor on parietal cells → ↓ acid</td><td>Gastric ulcer prophylaxis, mild esophagitis</td><td>Less potent than PPIs. Tolerance develops with long-term use</td></tr>
+        <tr><td class="drug-name">Metoclopramide</td><td>Prokinetic (dopamine antagonist)</td><td>Blocks dopamine D2 → ↑ LES pressure + ↑ gastric emptying</td><td>GER, post-esophageal FB, megaesophagus</td><td>Reduces reflux volume. Also central antiemetic. Avoid in GI obstruction</td></tr>
+        <tr><td class="drug-name">Sucralfate</td><td>Mucosal protectant</td><td>Forms protective barrier over denuded mucosa; binds pepsin and bile</td><td>Esophagitis (suspension!), gastric ulcers</td><td>Give as suspension for esophagitis — tablets less effective in esophagus</td></tr>
+        <tr><td class="drug-name">Misoprostol</td><td>Prostaglandin E1 analog</td><td>↑ mucosal blood flow, ↑ mucus/bicarb secretion</td><td>NSAID ulcer prophylaxis</td><td>Use with long-term NSAID therapy. Can cause GI signs (cramping, diarrhea)</td></tr>
+        <tr><td class="drug-name">Cisapride</td><td>Prokinetic (5-HT4 agonist)</td><td>↑ smooth muscle contraction throughout GI tract</td><td>LES incompetence, megaesophagus, constipation (cats)</td><td>No longer available for humans in US; available through compounding pharmacies</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sub-title">Respiratory Drugs</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Drug</th><th>Class</th><th>Use</th><th>Key Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="drug-name">Albuterol / Salbutamol</td><td>β2-agonist bronchodilator</td><td>Feline asthma — acute rescue</td><td>Fast-acting; use metered-dose inhaler with spacer in cats (AeroDawg/AeroKat)</td></tr>
+        <tr><td class="drug-name">Terbutaline</td><td>β2-agonist bronchodilator</td><td>Feline asthma — acute; can give injectable</td><td>Useful when inhaler not possible; injectable for acute asthmatic crisis</td></tr>
+        <tr><td class="drug-name">Prednisolone</td><td>Corticosteroid</td><td>Feline asthma, eosinophilic disease, chronic bronchitis</td><td>Reduces airway inflammation; taper to lowest effective dose to minimize side effects</td></tr>
+        <tr><td class="drug-name">Fluticasone</td><td>Inhaled corticosteroid</td><td>Long-term feline asthma management</td><td>Reduces systemic side effects of oral steroids; use with spacer device</td></tr>
+        <tr><td class="drug-name">Itraconazole</td><td>Azole antifungal</td><td>Blastomycosis, histoplasmosis, Aspergillus</td><td>Drug of choice for blasto in dogs; give with food (fat-soluble). Monitor liver values</td></tr>
+        <tr><td class="drug-name">Fluconazole</td><td>Azole antifungal</td><td>Cryptococcus, CNS fungal disease</td><td>Better CNS penetration than itraconazole; often used for cryptococcal meningitis</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ====== FLASHCARDS ====== -->
+<div class="section" id="flashcards">
+  <div class="sec-title">Flashcards</div>
+  <div class="sec-sub">Click any card to flip · Filter by topic · Great for last-minute review</div>
+
+  <div class="fc-filter">
+    <button class="fc-pill active" onclick="filterCards('all',this)">ALL</button>
+    <button class="fc-pill" onclick="filterCards('cardio',this)">CARDIOLOGY</button>
+    <button class="fc-pill" onclick="filterCards('resp',this)">RESPIRATORY</button>
+    <button class="fc-pill" onclick="filterCards('gi',this)">GI</button>
+    <button class="fc-pill" onclick="filterCards('staging',this)">STAGING</button>
+  </div>
+
+  <div class="fc-grid" id="fc-grid">
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">AUSCULTATION</div><div class="fc-q">A continuous murmur is heard in a 10-week-old Labrador. What is the diagnosis and why is it important?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Patent Ductus Arteriosus (PDA). Pathognomonic in a young animal. PDA is surgically correctable — excellent prognosis if caught early. Untreated → irreversible cardiac damage and death from CHF.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">MURMUR GRADING</div><div class="fc-q">What defines a Grade 5/6 murmur vs. a Grade 4/6? What is unique about Grade 6/6?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Grade 4/6: radiates to opposite side. Grade 5/6: same as 4/6 + palpable precordial thrill (you can FEEL it). Grade 6/6: all of 5/6 + audible with stethoscope ≥1 cm off chest surface.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">EXTRA SOUNDS</div><div class="fc-q">S3 gallop vs S4 gallop — which disease does each suggest and what is the mechanism?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">S3 = early diastole, rapid ventricular filling into a dilated ventricle → DCM. S4 = late diastole, atrial contraction pushing into a stiff/hypertrophied ventricle → HCM. Use the BELL of the stethoscope for both.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">ECG</div><div class="fc-q">What does the QRS complex represent? What does a wide, bizarre QRS without a preceding P wave indicate?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">QRS = ventricular depolarization (ventricles contracting). Wide, bizarre QRS without P wave = Ventricular Premature Complex (VPC). ≥50 VPCs/24h in a Doberman = occult DCM — start workup and consider treatment.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="staging" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">MMVD STAGING</div><div class="fc-q">What is the key difference between MMVD Stage B1 and B2, and what triggers treatment?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">B1: murmur present, NO cardiac enlargement. B2: murmur + definitive cardiac enlargement (LA:Ao ≥1.6 or LVIDDN above threshold; VLAS &gt;2.3). Treatment: pimobendan starts at B2 (EPIC trial showed 15-month delay to CHF).</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="staging" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">MMVD STAGING</div><div class="fc-q">What is Stage C? What is the standard treatment combination?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Stage C = has or had CHF. Compensated = signs controlled. Decompensated = active CHF. Treatment: Furosemide + Pimobendan + ACEi (enalapril/benazepril) ± Spironolactone.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="staging" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">DCM</div><div class="fc-q">How does DCM staging differ from MMVD staging? What is "occult DCM"?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">DCM has no B1/B2 sub-stages — goes A → Occult B → C → D. Occult DCM = disease present (VPCs ≥50/24h on Holter AND/OR echo dilation) without CHF. No murmur necessarily required. ECG/Holter + echo + NT-proBNP for screening.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="staging" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">HCM</div><div class="fc-q">What antithrombotic is first-line for cats with HCM Stage B2 or higher, and why?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Clopidogrel — demonstrated superior to aspirin in the FATCAT trial for reducing ATE recurrence. LA enlargement in B2 = high ATE risk (thrombus forms in stagnant blood in enlarged LA). Rivaroxaban is an alternative anticoagulant.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">HCM PEARLS</div><div class="fc-q">A cat presents with acute hind limb paralysis, cold legs, and extreme pain. What is the diagnosis, and what caused it?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Aortic Thromboembolism (ATE) — saddle thrombus at aortic trifurcation. Caused by thrombus forming in enlarged LA (HCM) → embolizes to distal aorta → cuts off blood supply to hind limbs. Mortality ≈40% in acute phase. Emergency.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">HCM TRAP</div><div class="fc-q">A cat has no heart murmur. Can HCM be ruled out?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">NO. Up to 50% of HCM cats have no audible murmur. A gallop rhythm (S3 or S4) is a much stronger clue. Any cat with respiratory signs, a gallop, breed predisposition (Maine Coon, Ragdoll), or elevated NT-proBNP should have an echocardiogram.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">RADS</div><div class="fc-q">What is the normal VHS for dogs and cats? What does VLAS >2.3 indicate?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Dogs: ≤10.5 vertebral units. Cats: ≤8 vertebral units. VLAS (Vertebral Left Atrial Score) &gt;2.3 = significant LA enlargement on lateral radiograph → meets one criterion for MMVD Stage B2 classification.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="cardio" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">RRR MONITORING</div><div class="fc-q">What resting respiratory rate at home should trigger a vet call in a cardiac patient?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">RRR ≥30 breaths/min at rest, or a rise &gt;5 breaths/min above the individual's baseline. Owners of MMVD and HCM patients are taught to count this at home. ≥30 suggests developing pulmonary edema → contact vet immediately.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">UPPER AIRWAY</div><div class="fc-q">Stertor vs Stridor — define each, origin, and when it occurs in the breathing cycle.</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Stertor = low-pitched snoring; nose/pharynx origin; BOTH inspiration and expiration. Stridor = high-pitched wheeze/whistle; larynx origin; typically INSPIRATORY only. Stridor indicates more severe, more localized upper airway obstruction.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">NASAL DDx</div><div class="fc-q">A dog has nasal turbinate bone lysis but the nasal septum is INTACT on CT. What is the most likely diagnosis?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Aspergillus rhinitis. "Hollowed out" turbinate destruction with septum intact = Aspergillus pattern. Nasal neoplasia destroys the septum and crosses to the other side. German Shepherds are predisposed.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">BOAS</div><div class="fc-q">Name the 4 anatomical components of BOAS.</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">1. Stenotic nares (narrow nostrils). 2. Elongated/thickened soft palate (past epiglottis tip). 3. Everted laryngeal saccules (sucked in by chronic negative pressure). 4. Tracheal hypoplasia (variable, especially in Bulldogs).</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">FELINE ASTHMA</div><div class="fc-q">What is the most serious complication of feline asthma, and what happens pathophysiologically?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Bronchial plugging → lobar atelectasis. Mucus plug blocks a large bronchus → no airflow to that lobe → entire lobe collapses. May be permanent. Shows as complete lobe opacification on radiograph. Nothing removes the plug without physical intervention.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">NCPE</div><div class="fc-q">List 4 causes of non-cardiogenic pulmonary edema (NCPE).</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Seizures · Head trauma · Electrocution · Upper airway obstruction (BOAS, choking, foreign body, tracheal collapse). Key: NCPE does NOT require diuretics — treat the underlying cause first. Do not give furosemide for post-seizure NCPE.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="resp" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">NODULAR LUNG</div><div class="fc-q">A dog has a nodular lung pattern on radiographs. What are your top 3 differentials?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">1. Pulmonary neoplasia (primary or metastatic). 2. Fungal pneumonia (Blastomyces, Histoplasma, Aspergillus). 3. Eosinophilic pulmonary disease. These three look virtually identical — need cytology, serology, or biopsy to differentiate.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">REGURG vs VOMIT</div><div class="fc-q">How do you distinguish regurgitation from vomiting using dipstick analysis of the material?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Regurgitation: pH ≥7 (alkaline — from esophagus/saliva), NO bile. Vomiting: pH ≤5 (acidic — gastric content), may contain bile. Also: regurgitation = passive, no retching. Vomiting = active retching. Origin: regurg from esophagus; vomiting from stomach/intestines.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">ESOPHAGITIS DRUGS</div><div class="fc-q">Which drugs commonly cause esophagitis, especially in cats? What is the mechanism?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Tetracyclines, clindamycin, ciprofloxacin, NSAIDs — if retained in esophagus (not flushed with water or food). Especially dangerous in cats who don't drink after pills. Treatment: PPI (omeprazole) + metoclopramide + sucralfate suspension. Also watch for anesthesia-induced reflux.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">ESOPH FOREIGN BODY</div><div class="fc-q">Where do esophageal foreign bodies most commonly lodge? What complication must you ALWAYS rule out radiographically?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">3 sites: thoracic inlet, heart base/aortic arch, gastroesophageal junction (diaphragm). Always check for PNEUMOMEDIASTINUM and pleural effusion — these indicate esophageal perforation, which changes management to possible thoracotomy and worsens prognosis significantly.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">SIALOCELE</div><div class="fc-q">What is a sialocele? What breed/age is classically affected? Why must you remove the gland, not just drain it?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Accumulation of saliva in subcutaneous tissue from salivary duct obstruction/rupture. Classic: 2–4 year old German Shepherd or Miniature Poodle. Drainage alone = recurrence because the gland keeps producing saliva. Salivary gland resection is required for cure.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">ORAL NEOPLASIA</div><div class="fc-q">What is the most important clinical fact about oral melanoma in dogs?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">60–80% metastatic rate even when the lesion looks small or localized. Always stage with regional lymph node FNA and thoracic radiographs. Requires aggressive wide-margin surgery ± radiation. Guarded prognosis even with treatment.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">GASTRIC ULCERS</div><div class="fc-q">List 5 causes of gastric ulcers in small animals.</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">1. NSAIDs (most common drug cause — block prostaglandins). 2. Corticosteroids (especially with NSAIDs). 3. Mast cell tumors (histamine → acid hypersecretion). 4. Hepatic disease (↓ prostaglandin metabolism). 5. Renal failure (uremia damages mucosa). Also: stress, gastrinoma.</div></div>
+      </div>
+    </div>
+
+    <div class="flashcard" data-cat="gi" onclick="this.classList.toggle('flipped')">
+      <div class="flashcard-inner">
+        <div class="flashcard-front"><div class="fc-label">GDV</div><div class="fc-q">What breeds are predisposed to GDV? What arrhythmia commonly occurs post-GDV?</div><div class="fc-hint">tap to flip</div></div>
+        <div class="flashcard-back"><div class="fc-label">ANSWER</div><div class="fc-a">Predisposed: Great Dane (highest risk), German Shepherd, Standard Poodle, Saint Bernard, Weimaraner, Irish Setter. Post-GDV arrhythmia: VPCs (ventricular premature complexes) — monitor ECG for 24–48h post-surgery. Can be life-threatening.</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== QUIZ ====== -->
+<div class="section" id="quiz">
+  <div class="sec-title">Practice Quiz</div>
+  <div class="sec-sub">15 exam-style questions · Click an option to answer · Immediate feedback</div>
+
+  <div class="score-display">
+    <div class="score-num" id="score-num">0</div>
+    <div>
+      <div class="score-label" id="score-label">/ 0 answered correctly</div>
+      <div class="score-label" id="score-pct" style="color:var(--gold);">—</div>
+    </div>
+    <button class="reset-btn" onclick="resetQuiz()">RESET ALL</button>
+  </div>
+
+  <div id="quiz-wrap"></div>
+</div>
+
+</main>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* NAV */
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* FLASHCARD FILTER */
+function filterCards(cat, btn) {
+  document.querySelectorAll('.fc-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.flashcard').forEach(fc => {
+    if(cat === 'all' || fc.dataset.cat === cat) {
+      fc.style.display = '';
+    } else {
+      fc.style.display = 'none';
+    }
+  });
+}
+
+/* QUIZ */
+const quizData = [
+  {q:'Which MMVD stage requires starting pimobendan, and what is the key echocardiographic criterion that defines it?',opts:['Stage B1 — any audible murmur','Stage B2 — LA:Ao ≥1.6 or LVIDDN above threshold','Stage C — presence of pulmonary edema on radiographs','Stage A — predisposed breed with family history'],ans:1,exp:'Stage B2 = murmur + definitive cardiac enlargement (LA:Ao ≥1.6 on echo AND/OR LVIDDN above threshold). The EPIC trial proved pimobendan at this stage delays CHF onset by ~15 months.'},
+  {q:'A cat presents with sudden-onset hind limb paralysis, cold extremities, and severe pain. What is the most likely diagnosis and its underlying cause?',opts:['Trauma — lumbar spine fracture','Aortic thromboembolism (ATE) from hypertrophic cardiomyopathy','Intervertebral disc disease (IVDD)','Severe hypoglycemia causing neuropathy'],ans:1,exp:'ATE (saddle thrombus at aortic trifurcation) is a classic HCM complication. Thrombus forms in the enlarged LA → embolizes distally → cuts off blood supply to hind limbs. Signs: acute hind limb paralysis, cold legs, pale/cyanotic pads, extreme pain.'},
+  {q:'A young dog has a continuous murmur heard throughout systole and diastole. What is the diagnosis?',opts:['Severe mitral regurgitation (MMVD)','Aortic stenosis + aortic insufficiency (to-and-fro)','Patent Ductus Arteriosus (PDA)','Ventricular septal defect (VSD)'],ans:2,exp:'PDA produces a continuous (machinery) murmur throughout the entire cardiac cycle. In a young animal this is considered pathognomonic for PDA until proven otherwise. It is surgically correctable with excellent prognosis if treated early.'},
+  {q:'On nasal CT, you see significant turbinate bone destruction in a German Shepherd, but the nasal septum appears intact. What is the most likely etiology?',opts:['Nasal adenocarcinoma — crosses septum and destroys it','Chronic bacterial rhinitis — no bone lysis expected','Aspergillus rhinitis — destroys turbinates, septum intact','Nasopharyngeal polyp — young cat condition only'],ans:2,exp:'Aspergillus creates a "hollowed out" appearance with turbinate bone lysis but characteristically leaves the nasal septum intact. Neoplasia destroys and crosses the nasal septum. German Shepherds are predisposed to sinonasal aspergillosis.'},
+  {q:'An S4 gallop is heard in a dyspneic cat. What does this finding most strongly suggest?',opts:['Dilated cardiomyopathy (DCM) — volume overload','Hypertrophic cardiomyopathy (HCM) — stiff ventricle','Patent ductus arteriosus','Mitral valve disease in an older cat'],ans:1,exp:'S4 gallop = late diastole; atrial contraction forcing blood into a stiff, non-compliant (hypertrophied) ventricle. This is the classic finding in HCM. S3 = early diastole, rapid filling into a dilated ventricle = DCM.'},
+  {q:'A cat with no audible heart murmur presents with bilateral pleural effusion and dyspnea. HCM is suspected. What is the most appropriate next step?',opts:['Rule out HCM — no murmur means no cardiac disease','Obtain echocardiogram — up to 50% of HCM cats have no murmur','Treat with antibiotics for presumed pneumonia','Chest radiographs alone are sufficient — no echo needed'],ans:1,exp:'Up to 50% of HCM cats lack an audible murmur. The absence of a murmur does NOT rule out HCM. Echocardiography is mandatory to confirm/rule out HCM and guide treatment. A gallop rhythm is a stronger clinical clue than the murmur.'},
+  {q:'What distinguishes regurgitation from vomiting when dipstick testing the expelled material?',opts:['Regurgitation is always fresh/undigested food — vomiting contains only liquid','Regurgitation pH ≥7, no bile; vomiting pH ≤5, may contain bile','Regurgitation always has bile; vomiting is always acidic','There is no reliable chemical way to distinguish them'],ans:1,exp:'Regurgitation (from esophagus) = alkaline pH ≥7, no bile, no retching. Vomiting (from stomach) = acidic pH ≤5, may have bile, preceded by retching/nausea. This distinction guides whether to investigate esophageal vs gastric/intestinal disease.'},
+  {q:'Which drugs most commonly cause esophagitis in cats when not flushed down with water?',opts:['Amoxicillin, metronidazole, and prednisone','Tetracyclines, clindamycin, ciprofloxacin, and NSAIDs','Furosemide, enalapril, and digoxin','Albuterol, prednisolone, and atropine'],ans:1,exp:'Tetracyclines, clindamycin, ciprofloxacin, and NSAIDs are the classic culprits — especially in cats who rarely drink after pill administration. These drugs are caustic if retained in the esophagus. Always flush tablets with water or a small food bolus in cats.'},
+  {q:'DCM staging in dogs differs from MMVD staging. Which of the following best describes this difference?',opts:['DCM has a Stage B1 defined by murmur without enlargement, just like MMVD','DCM uses stages A, B1, B2, C, D — the same system as MMVD','DCM uses A → Occult B → C → D with no B1/B2 sub-stages — a murmur may be absent','DCM staging requires only a Holter monitor — no echo needed'],ans:2,exp:'DCM staging: A (predisposed breed) → Occult B (disease without CHF: arrhythmias ≥50 VPCs/24h and/or echo dilation) → C (CHF) → D (refractory). NO B1/B2 substages. Murmur may be absent in early DCM. Holter + echo + NT-proBNP = Doberman screening triad.'},
+  {q:'A cat with HCM is at Stage B2. What is the FIRST-LINE antithrombotic treatment to prevent ATE?',opts:['Aspirin 81 mg every other day','Warfarin — most effective anticoagulant for cats','Clopidogrel — proven superior to aspirin in the FATCAT trial','Heparin infusion — must be given in hospital'],ans:2,exp:'Clopidogrel (Plavix) is first-line for ATE prevention in cats with HCM Stage B2+. The FATCAT trial demonstrated superiority over aspirin. Rivaroxaban is an alternative (direct Xa inhibitor). Start at B2 when LA is enlarged.'},
+  {q:'Which radiographic pattern is MOST associated with feline asthma?',opts:['Alveolar pattern in caudal lung lobes','Nodular pattern throughout all lung fields','Bronchial pattern ("donuts" and "tramlines") with possible lobar atelectasis','Pleural effusion obscuring the cardiac silhouette'],ans:2,exp:'Feline asthma = bronchial pattern on radiographs (thickened airway walls seen as "donuts" end-on and "tramlines" from the side). Severe complication: bronchial plugging → lobar atelectasis (complete lobe collapse visible as dense opacity).'},
+  {q:'Non-cardiogenic pulmonary edema (NCPE) can be caused by which of the following?',opts:['Left-sided congestive heart failure from DCM','Seizures, head trauma, or electrocution','Right-sided CHF with pulmonary hypertension','Severe anemia causing pulmonary hypoperfusion'],ans:1,exp:'NCPE causes: seizures (post-ictal), head trauma (neurogenic), electrocution, upper airway obstruction (BOAS, choking, tracheal collapse), near-drowning. NCPE does NOT require diuretics — treat the underlying cause! Unlike cardiogenic edema.'},
+  {q:'An oral mass is found in a dog. Which neoplasm has the highest metastatic rate and is therefore the most serious prognosis-wise?',opts:['Epulis — benign gingival overgrowth','Fibrosarcoma — locally invasive but slow to metastasize','Oral melanoma — 60–80% metastatic rate','Squamous cell carcinoma — occurs mainly in cats'],ans:2,exp:'Oral melanoma in dogs has a 60–80% metastatic rate, often already spread to regional lymph nodes and lungs by the time of diagnosis. Always stage thoroughly. Wide surgical margins + radiation required. Guarded prognosis even with aggressive treatment.'},
+  {q:'A dog with a left apical grade 4/6 systolic murmur has a VLAS of 2.5 and LA:Ao of 1.7 on echo. What ACVIM stage is this and what treatment is indicated?',opts:['Stage B1 — no treatment yet; recheck in 12 months','Stage B2 — start pimobendan','Stage C — start furosemide + pimobendan + ACEi','Stage A — predisposed breed, no disease present'],ans:1,exp:'Stage B2: murmur present + cardiac enlargement confirmed (LA:Ao ≥1.6 = met; VLAS &gt;2.3 = met). No CHF yet. Both VLAS and echo criteria are positive → start pimobendan per EPIC trial evidence. If pulmonary edema were present, it would be Stage C.'},
+  {q:'What is the most important management strategy for a dog with megaesophagus to prevent aspiration pneumonia?',opts:['Surgical correction of the esophagus — definitive cure','Elevated/vertical feeding position (Bailey chair) + small frequent meals','Anti-nausea medications given 30 minutes before every meal','High-protein liquid diet administered via esophageal feeding tube'],ans:1,exp:'The Bailey chair positions the dog at ~45–90° upright during and after eating, allowing gravity to assist food movement into the stomach rather than pooling in the esophagus. Small, frequent meals reduce the volume of food that can be regurgitated/aspirated. This is the cornerstone of megaesophagus management.'}
+];
+
+let answers = new Array(quizData.length).fill(null);
+let score = 0;
+
+function renderQuiz() {
+  const wrap = document.getElementById('quiz-wrap');
+  wrap.innerHTML = '';
+  quizData.forEach((q,qi) => {
+    const div = document.createElement('div');
+    div.className = 'opa-q';
+    div.id = 'q'+qi;
+    let opts = q.opts.map((o,oi) => {
+      let cls = 'opa-opt';
+      let disabled = '';
+      if(answers[qi] !== null) {
+        disabled = 'disabled';
+        if(oi === q.ans) cls += ' correct';
+        else if(oi === answers[qi]) cls += ' wrong';
+      }
+      return `<button class="${cls}" ${disabled} onclick="answerQ(${qi},${oi})">${String.fromCharCode(65+oi)}. ${o}</button>`;
+    }).join('');
+    let expClass = answers[qi] !== null ? 'opa-exp show' : 'opa-exp';
+    let expContent = answers[qi] !== null ? q.exp : '';
+    div.innerHTML = `<p><span style="color:var(--text-dim);font-family:'DM Mono',monospace;font-size:0.78rem;">${qi+1} / ${quizData.length}</span><br><br>${q.q}</p><div class="opa-options">${opts}</div><div class="${expClass}" id="exp${qi}">${expContent}</div>`;
+    wrap.appendChild(div);
+  });
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('score-num').textContent = score;
+  document.getElementById('score-label').textContent = `/ ${answered} answered correctly`;
+  document.getElementById('score-pct').textContent = answered > 0 ? `${Math.round(score/answered*100)}% accuracy` : '—';
+}
+
+function answerQ(qi, oi) {
+  if(answers[qi] !== null) return;
+  answers[qi] = oi;
+  if(oi === quizData[qi].ans) score++;
+  renderQuiz();
+  setTimeout(() => {
+    const el = document.getElementById('q'+qi);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }, 100);
+}
+
+function resetQuiz() {
+  answers = new Array(quizData.length).fill(null);
+  score = 0;
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
